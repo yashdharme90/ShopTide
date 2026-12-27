@@ -1,60 +1,210 @@
-# ShopTide
+# 🛍️ ShopTide — MERN Stack E-Commerce Platform
 
-This is the React and Express store from the supplied project. It retains its routes, JWT and email OTP flow, Redux cart, MongoDB models, orders, administrator pages, Cloudinary uploader, Razorpay test checkout and single-server production scripts. The marketplace header, categories, collections, guest tools and Tide AI share the same product data.
+ShopTide is a full-stack e-commerce application built with MongoDB, Express, React, and Node.js. Shoppers can browse eight categories, ask **Tide AI** for recommendations within a budget, save favourites, and track orders. An admin dashboard brings product management, order updates, and store analytics together.
 
-## Try the new storefront
+### 🔗 [Try the offline demo](#offline-demo) · [Run the full app](#installation)
 
-- Use **All categories** or the eight illustrated tiles to open a collection. The search bar matches names, categories and descriptions within the selected collection. Select **Shop all** to clear the collection filter.
-- **New arrivals** sorts by creation date. **Top rated** sorts by rating, then review count. In **Admin dashboard → Add Product** or **Edit Product**, enter an optional MRP higher than the selling price to include the product in **Deals**. Existing products keep their prices and data. Blank MRP removes the comparison price.
-- The banner starts on **The top picks**. Use its arrows, dots, keyboard arrows or a horizontal swipe to change slides.
-- Select a heart to save or remove a product. The account menu shows guest options, login and registration, order history for signed-in users, and the dashboard for administrators.
-- **Set delivery PIN** checks for six digits beginning with 1–9 and prefills the shipping form. It does not verify delivery coverage. Wishlists and PIN preferences are saved in this browser separately for guests and each signed-in account.
-- **Create demo order** in the guest cart records a practice order on this device. It never writes to MongoDB or calls Razorpay. Find it under **Account → Demo orders**. In the full store, the regular checkout still requires sign-in.
+## ✨ Features
 
-## Offline guest preview
+### Customer
 
-Open the supplied HTML preview in a browser to try all eight categories with 18 sample products. This preview runs locally using a separate example catalogue. Account login, admin actions, shipping and payments require the full app. To regenerate the HTML after building the app, run `node preview/build.cjs` from the project root. Preview data is kept outside the production build and is never imported into MongoDB.
+- Search by product name, description, or category.
+- Browse **New Arrivals**, **Top Rated**, and **Deals** on desktop or mobile.
+- View product details, ratings, discounts, and stock availability.
+- Save items to a wishlist and keep the shopping cart across visits with Redux Toolkit and local storage.
+- Save a six-digit delivery PIN to prefill the shipping form.
+- Try Razorpay test checkout, review order history, and receive order updates by email.
 
-## Run locally
+### Tide AI
 
-Use Node.js 22 LTS or 24 LTS with npm. Open a terminal in the extracted folder containing this README and the root package.json.
+Select **Ask Tide AI** and describe what you need. The assistant recommends up to three in-stock products from the current catalogue. It can filter by budget and rank matches by relevance, price, rating, or review count.
 
-1. Install the root, frontend and backend dependencies.
+| Shopping request | First match in the [demo catalogue](preview/products.json) |
+| --- | --- |
+| “I want to take pictures” | Studio DSLR Camera · ₹34,999 |
+| “Headphones under ₹5,000” | Drift Wireless Headphones · ₹4,999 |
+| “Top rated footwear” | Aero Runner · ₹3,499 |
 
-   ```sh
-   npm run install-all
-   ```
+The [recommendation engine](frontend/src/ai/recommender.js) uses Naive Bayes to recognise shopping intent and TF-IDF to match requests with product descriptions, names, and categories. It runs in the browser without an external AI service or API key.
 
-2. Copy your working private backend configuration into `backend/.env`. For a fresh setup on Windows PowerShell, use `Copy-Item backend/.env.example backend/.env` and fill in the values. Avoid replacing an existing configuration. The ZIP excludes private credentials, installed dependencies, old upload cache files and Git history.
+### Authentication
 
-   - Set `MONGO_URL` to your existing MongoDB connection string, keeping the database name unchanged to continue using the same products and accounts. The example URI expects a running local MongoDB. If Atlas reports **bad auth**, verify the database user's username and password, encode special characters in the password portion of the URI, and restart the backend.
-   - Set `JWT_SECRET` to your private signing secret. Reuse the existing value to preserve tokens.
-   - The email sender uses `EMAIL_USER` and `EMAIL_PASS` for registration codes and order emails.
-   - Enter your existing Cloudinary values for admin image uploads. The four sample photo URLs in the seed data use local artwork in the UI. Your uploaded photos retain their Cloudinary URLs.
-   - The payment service reads `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. See the test checkout note below.
+- Register and verify an email address with a six-digit one-time password (OTP).
+- Request a new code if the first one expires.
+- Sign in with JWT authentication and access features based on the `user` or `admin` role.
 
-3. Start both development servers.
+### Admin
 
-   ```sh
-   npm run dev
-   ```
+- Track total revenue and see how many orders, products, and customers the store has.
+- Add, edit, and delete products. Upload images through Cloudinary.
+- Update stock levels. Products appear in **Deals** when their selling price is below the listed MRP.
+- Browse the user directory and update order status from **Pending → Shipped → Delivered**.
 
-   Open [the store](http://localhost:3000). The development proxy sends API requests to port 5000.
+## 🛠️ Tech Stack
 
-**Keep existing data safe.** The original `npm run seed` command deletes users and products before inserting sample data. Skip it on an existing database.
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, React Router, Redux Toolkit, Fetch API, CSS |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens, bcryptjs, email OTP |
+| Recommendations | JavaScript, Naive Bayes, TF-IDF |
+| Email | Nodemailer, Gmail SMTP |
+| Payments | Razorpay test integration |
+| Image uploads | Multer, Cloudinary |
 
-## Try Tide AI
+## 📁 Project Structure
 
-Choose **Ask Tide AI** in the header. Try “music under ₹5000”, “something for taking pictures”, “top rated electronics” or “cheapest first”. Select a result to open the original product detail route.
+```text
+ShopTide/
+├── backend/
+│   ├── config/          # MongoDB and Cloudinary configuration
+│   ├── controllers/     # Authentication, products, orders, payments and analytics
+│   ├── middleware/      # JWT and admin access checks
+│   ├── models/          # User, Product and Order schemas
+│   ├── routes/          # Express API routes
+│   ├── utils/           # Email delivery
+│   ├── .env.example     # Backend configuration template
+│   ├── seed.js          # Sample data for a disposable database
+│   └── index.js         # Express entry point
+├── frontend/
+│   ├── public/          # HTML entry point and ShopTide logo
+│   └── src/
+│       ├── admin/       # Admin dashboard and management pages
+│       ├── ai/          # Tide AI assistant, recommender and tests
+│       ├── components/  # Navigation, catalogue and product cards
+│       ├── context/     # Account and shopping preferences
+│       ├── pages/       # Storefront, checkout and order history
+│       ├── redux/       # Cart state and store
+│       └── styles/      # Responsive CSS
+├── preview/             # Offline demo builder, images and sample products
+├── package.json         # Shared development and build commands
+└── README.md
+```
 
-The assistant uses a small Naive Bayes classifier for common shopping interests and TF-IDF similarity over the current catalogue. It considers product names, descriptions, categories, ratings, reviews, stock and price. It runs locally in the browser, without a service key, chat history or an external AI request. It is a product recommender with a limited English vocabulary. It can miss unfamiliar phrases and does not answer general questions.
+## 🚀 Getting Started
 
-Run the recommendation tests with `npm --prefix frontend test -- --watchAll=false --runInBand`.
+### Prerequisites
 
-## Existing production workflow
+- Git, Node.js 22 or 24, and npm
+- A local MongoDB instance or MongoDB Atlas for the full app
+- A Gmail account with an [App Password](https://myaccount.google.com/apppasswords) for verification codes and order emails
+- Cloudinary credentials for image uploads and Razorpay test credentials for payment development
 
-Install the dependencies as above and run `npm run build` in the project root. Set `NODE_ENV=production` and `FRONTEND_URL` to your deployed origin in the server environment. Use `npm start` to serve the built React application and API from Express. Keep the backend environment file private.
+### Installation
 
-## Test checkout
+#### 1. Clone the repository
 
-The original checkout has a hard-coded dummy Razorpay client key and an option to create a simulated order when payment initialization fails. Backend keys alone do not enable real checkout. The original order endpoint also accepts client-supplied totals and payment IDs. Treat this as an educational test project. Do not accept real payments with this configuration.
+```bash
+git clone https://github.com/yashdharme90/ShopTide.git
+cd ShopTide
+```
+
+If you only want to explore the storefront, skip to the [offline demo](#offline-demo).
+
+#### 2. Install dependencies
+
+Run this once from the project root to install the root, backend, and frontend packages.
+
+```bash
+npm run install-all
+```
+
+#### 3. Configure the backend
+
+In Git Bash, macOS, or Linux, copy the [environment template](backend/.env.example) if you don't already have a configuration file.
+
+```bash
+test -f backend/.env || cp backend/.env.example backend/.env
+```
+
+Edit `backend/.env` and fill in your private values. For Atlas, replace the local `MONGO_URL` with your connection string, including the intended database name.
+
+```dotenv
+PORT=5000
+NODE_ENV=development
+FRONTEND_URL=http://localhost:3000
+MONGO_URL=mongodb://127.0.0.1:27017/shoptide
+JWT_SECRET=
+
+EMAIL_USER=
+EMAIL_PASS=
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+```
+
+Use a unique signing secret for `JWT_SECRET`. Keep `backend/.env` out of Git and share only the empty template.
+
+#### 4. Start the frontend and backend
+
+```bash
+npm run dev
+```
+
+- **Storefront** — [http://localhost:3000](http://localhost:3000)
+- **Backend** — [http://localhost:5000](http://localhost:5000)
+- **Products API** — [http://localhost:5000/api/products](http://localhost:5000/api/products)
+
+Wait for `MongoDB connected successfully` in the terminal. If the products API returns `[]`, the selected database has no products yet.
+
+#### 5. Add products as an administrator
+
+Register and verify an account. In your own development database, set that account’s `role` to `admin` in the `users` collection. Sign in again and select **Account → Admin dashboard → Add Product**.
+
+> [!WARNING]
+> Running `npm run seed` **deletes all existing users and products** before the [seed script](backend/seed.js) adds sample records. Use it only on a disposable database. The offline demo needs no seeding.
+
+### Offline Demo
+
+After cloning the repository, run these commands from the project root.
+
+```bash
+npm run build
+node preview/build.cjs
+```
+
+Open `ShopTide-Preview.html` in a browser. Try **Ask Tide AI**, add a product to your cart, and select **Create demo order**. Find it under **Account → Demo orders**.
+
+The preview includes 18 sample products. It works offline after the build and keeps demo orders in the browser. It never writes to MongoDB or contacts Razorpay.
+
+## 🔐 Authentication Flow
+
+1. Registration creates an unverified account and sends a six-digit code by email.
+2. Enter the code at `/verify-otp` within 10 minutes. Successful verification signs you in and issues a JWT.
+3. If you try to sign in before verification, ShopTide returns you to the verification page. Use **Resend OTP** to request a fresh code.
+
+## 📦 Order Status Emails
+
+ShopTide emails the customer an order confirmation after saving a signed-in order. When an admin changes the status, the customer receives an email with the order ID and the new status.
+
+| Status | Meaning |
+| --- | --- |
+| Pending | The store has received the order. |
+| Shipped | The order is on its way. |
+| Delivered | The order has reached the customer. |
+
+## 🧪 Testing and Deployment
+
+Run the storefront and recommendation tests from the project root.
+
+```bash
+npm --prefix frontend test -- --watchAll=false --runInBand
+```
+
+For a single-server demo, run `npm run install-all` and `npm run build`. On your host, configure the backend variables, set `NODE_ENV=production`, and set `FRONTEND_URL` to the deployed site’s origin. Start the server with `npm start`. Express serves the React build and API together.
+
+> [!IMPORTANT]
+> **Checkout is for testing only.** The client uses a dummy Razorpay key and supports simulated orders. The order API accepts totals and payment IDs from the client. Do not use this build to collect real payments.
+
+## 📄 License
+
+ShopTide is an educational portfolio project. The root [package.json](package.json) lists the ISC license.
+
+## 👤 Author
+
+**[Yash Dharme](https://github.com/yashdharme90)**
