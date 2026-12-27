@@ -1,0 +1,259 @@
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 25px;
+}
+
+.section-head h2 {
+  letter-spacing: -.048em;
+}
+
+.section-head .text-link {
+  flex: none;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px clamp(16px, 1.65vw, 28px);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.photo-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.product-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  background-color: var(--dim);
+  color: var(--muted);
+  object-fit: contain;
+  background-size: 201% 201%;
+  background-repeat: no-repeat;
+}
+
+.product-card .product-photo {
+  transition: transform .5s cubic-bezier(.2, .7, .3, 1);
+}
+
+.product-card:hover .product-photo {
+  transform: scale(1.045);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.rating svg {
+  color: #f6a313;
+}
+
+.photo-frame .rating {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 2px 8px rgba(13, 28, 55, .04);
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 2px 0;
+}
+
+.product-info>span {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.product-info h3 {
+  margin: 5px 0 10px;
+  font-size: clamp(1rem, 1.27vw, 1.2rem);
+  line-height: 1.25;
+  letter-spacing: -.026em;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.18rem;
+  letter-spacing: -.03em;
+}
+
+.price span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--dim);
+  border-radius: 50%;
+  transition: background .2s, color .2s;
+}
+
+.product-card:hover .price span {
+  color: white;
+  background: var(--blue);
+}
+
+.product-detail-wrapper {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 10px 0 26px;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb a {
+  color: var(--blue);
+}
+
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+
+.product-detail .product-photo {
+  border-radius: 24px;
+}
+
+.detail-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-info h1 {
+  margin: 15px 0;
+  font-size: clamp(1.85rem, 3.3vw, 3.15rem);
+  letter-spacing: -.05em;
+}
+
+.detail-info p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.detail-info .detail-price {
+  color: var(--ink);
+  font-size: 1.9rem;
+  margin: 18px 0 8px;
+  font-weight: 700;
+}
+
+.detail-info .availability {
+  font-weight: 700;
+  color: #057352;
+  margin: 20px 0;
+}
+
+.detail-info .sold {
+  color: #b4362f;
+}
+
+.detail-info .text-link {
+  margin: 12px;
+}
+
+@media (max-width: 960px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    gap: 5%;
+  }
+}
+
+@media (max-width: 800px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product-detail-wrapper {
+    max-width: 530px;
+  }
+}
+
+@media (max-width: 690px) {
+  .product-grid {
+    gap: 24px 14px;
+  }
+
+  .section-head {
+    margin: 8px 0 17px;
+  }
+
+  .photo-frame .rating {
+    top: 8px;
+    right: 8px;
+    font-size: .72rem;
+    padding: 4px 7px;
+  }
+
+  .photo-frame .rating svg {
+    width: 12px;
+  }
+
+  .product-info {
+    padding: 11px 1px 0;
+  }
+
+  .product-info h3 {
+    font-size: .98rem;
+    margin: 2px 0 6px;
+  }
+
+  .product-info>span {
+    font-size: .76rem;
+  }
+
+  .price {
+    font-size: 1.04rem;
+  }
+
+  .price span {
+    width: 28px;
+    height: 28px;
+  }
+
+  .price svg {
+    width: 15px;
+  }
+}

@@ -1,0 +1,78 @@
+.auth-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(20px, 5vw, 72px) 14px;
+  min-height: 66vh;
+  background: linear-gradient(135deg, #f4f8ff, #e0ebff);
+  border-radius: 24px;
+}
+
+.auth-form {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 448px);
+  gap: 20px;
+}
+
+.auth-form img {
+  margin: 0 auto;
+}
+
+.auth-form h1 {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin-bottom: 5px;
+}
+
+.auth-form label {
+  font-size: .91rem;
+  font-weight: 700;
+}
+
+.auth-form input,
+.shipping-form input {
+  display: block;
+  margin-top: 6px;
+  padding: 12px 14px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.auth-form input:focus,
+.shipping-form input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--ice);
+  outline: none;
+}
+
+.auth-form p {
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.auth-form p a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.auth-form p a:hover {
+  text-decoration: underline;
+}
+
+.auth-form .btn {
+  width: 100%;
+}
+
+.auth-form .otp {
+  letter-spacing: .2em;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.125rem;
+}
